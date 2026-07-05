@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <!-- 모바일: 논리 캔버스를 직접 레터박스 스케일하므로 유저 확대 차단 -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a0e17" />
+    <!-- 인라인 빈 파비콘(data URI) — 외부 애셋 0, /favicon.ico 자동요청 404(콘솔 에러) 차단 -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'/%3E" />
+    <title>FIRELINE</title>
+    <style>
+      /* index.html CSS 한정으로 hex 색 직접 사용 허용(§0.2 배경 #0a0e17). */
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+      }
+      body {
+        background: #0a0e17;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        /* 외부 폰트 0 — 시스템 폰트 스택(§0.4) */
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #app {
+        line-height: 0;
+      }
+      /* 논리 캔버스 영역을 레터박스 여백과 구분하는 미세 경계/그림자 */
+      #app canvas {
+        display: block;
+        box-shadow: 0 0 0 1px #16203055, 0 0 48px #00000080;
+        touch-action: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="importmap">
+      {
+        "imports": {
+          "pixi.js": "./lib/pixi.min.mjs"
+        }
+      }
+    </script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
